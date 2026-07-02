@@ -50,6 +50,8 @@
                                     <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                                         Department</th>
                                     <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                        Gmail</th>
+                                    <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                                         Year</th>
                                     <th
                                         class="w-28 pl-3 pr-6 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-500 text-right">
@@ -62,9 +64,12 @@
                                         <td class="pl-6 pr-3 py-4 text-xs font-mono text-slate-400">#{{ $product->id }}</td>
                                         <td class="px-4 py-4">
                                             <div class="flex items-center gap-3">
-                                                <img src="{{ asset("storage/{$product->image}") }}"
-                                                    alt="{{ $product->name }}"
-                                                    class="w-11 h-11 rounded-lg border border-slate-200 object-cover bg-slate-50">
+                                                <button type="button" onclick="openImageModal('{{ asset("storage/{$product->image}") }}', '{{ $product->name }}')"
+                                                    class="w-11 h-11 rounded-lg border border-slate-200 object-cover bg-slate-50 hover:ring-2 hover:ring-indigo-500 transition-all overflow-hidden cursor-pointer flex-shrink-0">
+                                                    <img src="{{ asset("storage/{$product->image}") }}"
+                                                        alt="{{ $product->name }}"
+                                                        class="w-full h-full object-cover">
+                                                </button>
                                                 <div>
                                                     <span
                                                         class="block text-sm font-medium text-slate-900">{{ $product->name }}</span>
@@ -77,9 +82,12 @@
                                                 {{ $product->category->name }}
                                             </span>
                                         </td>
+                                        <td class="px-4 py-4 text-sm text-slate-700">
+                                            {{ $product->email }}
+                                        </td>
                                         <td class="px-4 py-4">
                                             <span
-                                                class="text-sm font-semibold text-slate-900">{{ $product->price }}</span>
+                                                class="text-sm font-semibold text-slate-900">{{ $product->year }}</span>
                                         </td>
                                         <td class="pl-3 pr-6 py-4 text-right">
                                             <div class="inline-flex items-center gap-1.5">
@@ -104,7 +112,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="text-center py-12 px-4 text-slate-500">
+                                        <td colspan="6" class="text-center py-12 px-4 text-slate-500">
                                             <i class="bi bi-inbox block text-3xl mb-3 text-slate-300"></i>
                                             <span class="text-sm block">No students found in system index.</span>
                                             <a href="javascript:void(0)" onclick="toggleProductModal(true)"
@@ -193,4 +201,43 @@
 
         </div>
     </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4"
+        onclick="if(event.target === this) closeImageModal()">
+        <div class="relative max-w-4xl w-full max-h-[90vh] bg-white rounded-xl shadow-2xl overflow-hidden">
+            <button type="button" onclick="closeImageModal()"
+                class="absolute top-4 right-4 z-10 w-8 h-8 inline-flex items-center justify-center rounded-lg bg-slate-900/50 text-white hover:bg-slate-900 transition-colors">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <img id="modalImage" src="" alt="Full view"
+                class="w-full h-full object-contain">
+        </div>
+    </div>
+
+    <script>
+        function openImageModal(imageSrc, imageName) {
+            const modal = document.getElementById('imageModal');
+            const img = document.getElementById('modalImage');
+            img.src = imageSrc;
+            img.alt = imageName;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeImageModal();
+            }
+        });
+    </script>
 </x-app>

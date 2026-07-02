@@ -25,6 +25,13 @@
                     class="w-full text-sm text-slate-900 placeholder-slate-400 px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all outline-none">
             </div>
 
+            <div class="space-y-1.5">
+                <label for="product_email"
+                    class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Student Email</label>
+                <input type="email" id="product_email" name="email" required placeholder="student@example.com"
+                    class="w-full text-sm text-slate-900 placeholder-slate-400 px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all outline-none">
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="space-y-1.5">
                     <label for="product_category"
@@ -43,7 +50,7 @@
                 <div class="space-y-1.5">
                     <label for="product_year"
                         class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Year</label>
-                    <select id="product_year" name="price" required
+                    <select id="product_year" name="year" required
                         class="w-full text-sm text-slate-900 px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all outline-none appearance-none cursor-pointer">
                         <option value="" disabled selected hidden>Select year</option>
                         <option value="1">1</option>

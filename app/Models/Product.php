@@ -8,9 +8,11 @@ class Product extends Model
 {
     protected $fillable = [
         'name',
-        'price',
+        'email',
+        'year',
         'image',
         'category_id',
+        'price',
     ];
 
     public function category()

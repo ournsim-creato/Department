@@ -29,10 +29,14 @@ class ProductController extends Controller
     {
         $data = $request->validate([
             'name' => 'required',
+            'email' => 'required|email',
             'category_id' => 'required|exists:categories,id',
-            'price' => 'required|integer|between:1,4',
-            'image' => 'nullable|image'
+            'year' => 'required|integer|between:1,4',
+            'image' => 'nullable|image',
+            'price' => 'nullable|numeric|min:0',
         ]);
+
+        $data['price'] = $data['price'] ?? 0;
 
         if ($request->hasFile('image')) {
             $filename = $request->file('image')->getClientOriginalName();
@@ -58,10 +62,14 @@ class ProductController extends Controller
     {
         $data = $request->validate([
             'name' => 'required',
+            'email' => 'required|email',
             'category_id' => 'required|exists:categories,id',
-            'price' => 'required|integer|between:1,4',
-            'image' => 'nullable|image'
+            'year' => 'required|integer|between:1,4',
+            'image' => 'nullable|image',
+            'price' => 'nullable|numeric|min:0',
         ]);
+
+        $data['price'] = $data['price'] ?? 0;
 
         if ($request->hasFile('image')) {
 

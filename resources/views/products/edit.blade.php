@@ -40,15 +40,22 @@
                         </select>
                     </div>
                     <div class="space-y-1.5">
+                        <label for="product_email"
+                            class="block text-xs font-semibold text-slate-700 uppercase tracking-wider text-left">Student Email</label>
+                        <input type="email" id="product_email" name="email" required
+                            value="{{ $product->email }}"
+                            class="w-full text-sm text-slate-900 placeholder-slate-400 px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all outline-none">
+                    </div>
+                    <div class="space-y-1.5">
                         <label for="product_year"
                             class="block text-xs font-semibold text-slate-700 uppercase tracking-wider text-left">Year</label>
-                        <select id="product_year" name="price" required
+                        <select id="product_year" name="year" required
                             class="w-full text-sm text-slate-900 px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all outline-none cursor-pointer">
                             <option value="" disabled hidden>Select year</option>
-                            <option value="1" {{ $product->price == 1 ? 'selected' : '' }}>1</option>
-                            <option value="2" {{ $product->price == 2 ? 'selected' : '' }}>2</option>
-                            <option value="3" {{ $product->price == 3 ? 'selected' : '' }}>3</option>
-                            <option value="4" {{ $product->price == 4 ? 'selected' : '' }}>4</option>
+                            <option value="1" {{ $product->year == 1 ? 'selected' : '' }}>1</option>
+                            <option value="2" {{ $product->year == 2 ? 'selected' : '' }}>2</option>
+                            <option value="3" {{ $product->year == 3 ? 'selected' : '' }}>3</option>
+                            <option value="4" {{ $product->year == 4 ? 'selected' : '' }}>4</option>
                         </select>
                     </div>
                 </div>
@@ -74,19 +81,63 @@
 
                 @if ($product->image)
                     <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 flex items-center gap-4">
-                        <div
-                            class="relative w-16 h-16 rounded-md overflow-hidden border border-slate-200 bg-white flex-shrink-0">
+                        <button type="button"
+                            class="relative w-16 h-16 rounded-md overflow-hidden border border-slate-200 bg-white flex-shrink-0 hover:ring-2 hover:ring-indigo-500 hover:ring-offset-2 transition-all cursor-pointer"
+                            onclick="openImageModal('{{ asset("storage/$product->image") }}', '{{ $product->name }}')">
                             <img src="{{ asset("storage/$product->image") }}" alt="{{ $product->name }}"
                                 class="w-full h-full object-cover">
-                        </div>
+                            <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition-colors flex items-center justify-center">
+                                <i class="bi bi-search text-white text-lg opacity-0 hover:opacity-100 transition-opacity"></i>
+                            </div>
+                        </button>
                         <div>
                             <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Active Resource
                                 Asset</span>
                             <span
                                 class="text-sm font-medium text-slate-700 truncate max-w-xs block mt-0.5">{{ basename($product->image) }}</span>
+                            <span class="text-xs text-slate-500 mt-1 block">Click image to enlarge</span>
                         </div>
                     </div>
                 @endif
+
+                <!-- Image Modal -->
+                <div id="imageModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4"
+                    onclick="if(event.target === this) closeImageModal()">
+                    <div class="relative max-w-4xl w-full max-h-[90vh] bg-white rounded-xl shadow-2xl overflow-hidden">
+                        <button type="button" onclick="closeImageModal()"
+                            class="absolute top-4 right-4 z-10 w-8 h-8 inline-flex items-center justify-center rounded-lg bg-slate-900/50 text-white hover:bg-slate-900 transition-colors">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                        <img id="modalImage" src="" alt="Full view"
+                            class="w-full h-full object-contain">
+                    </div>
+                </div>
+
+                <script>
+                    function openImageModal(imageSrc, imageName) {
+                        const modal = document.getElementById('imageModal');
+                        const img = document.getElementById('modalImage');
+                        img.src = imageSrc;
+                        img.alt = imageName;
+                        modal.classList.remove('hidden');
+                        modal.classList.add('flex');
+                        document.body.style.overflow = 'hidden';
+                    }
+
+                    function closeImageModal() {
+                        const modal = document.getElementById('imageModal');
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                        document.body.style.overflow = 'auto';
+                    }
+
+                    // Close on Escape key
+                    document.addEventListener('keydown', function(event) {
+                        if (event.key === 'Escape') {
+                            closeImageModal();
+                        }
+                    });
+                </script>
 
                 <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 mt-6">
                     <a href="{{ url()->previous() }}"
